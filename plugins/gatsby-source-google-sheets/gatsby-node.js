@@ -31,8 +31,9 @@ exports.sourceNodes = async (
     // Check if credentials are service account credentials
     if (credentials.type === 'service_account') {
       // Service account authentication
-      auth = new google.auth.GoogleAuth({
-        credentials,
+      auth = new google.auth.JWT({
+        email: credentials.client_email,
+        key: credentials.private_key,
         scopes: ['https://www.googleapis.com/auth/spreadsheets.readonly'],
       });
     } else if (credentials.installed || credentials.web) {
