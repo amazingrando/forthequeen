@@ -103,6 +103,28 @@ const GamesPage = ({ data }) => {
           <p>
             The following games are <em>Descended from the Queen</em>.
           </p>
+          <section
+            css={css`
+              background: rgba(221, 202, 77, 0.5);
+              margin: 2rem -1rem 3rem;
+              padding: 1.25rem 1rem;
+              border-radius: 8px;
+
+              & > * {
+                margin: 0;
+              }
+
+              & > *:first-child {
+                margin-bottom: 0.25rem;
+              }
+            `}
+          >
+            <h2>How to Add Your Game to this List</h2>
+            <p>
+              <a href="https://forms.gle/GCFbNZDyLC6tmrRG7">Fill out our form</a>{' '}
+              and after a review, we'll add it to the list.{' '}
+            </p>
+          </section>
           <div
             css={css`
               margin-bottom: 3rem;
@@ -176,11 +198,6 @@ const GamesPage = ({ data }) => {
                   key={game.Title_of_your_game + Math.random() * 100000}
                 />
               ))}
-          <h2>How to Add Your Game to this List</h2>
-          <p>
-            <a href="https://forms.gle/GCFbNZDyLC6tmrRG7">Fill out our form</a>{' '}
-            and after a review, we'll add it to the list.{' '}
-          </p>
         </div>
       </div>
     </Layout>
